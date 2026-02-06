@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Französisch Flashcards</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🇫🇷 Französisch Flashcards</h1>
+            <div class="stats">
+                <span class="stat" id="progress-stat">0 / 0</span>
+                <span class="stat" id="streak-stat">🔥 0</span>
+            </div>
+        </header>
+
+        <!-- Setup Screen -->
+        <div class="screen" id="setup-screen">
+            <div class="setup-card">
+                <h2>Vokabeln laden</h2>
+                <p>Lade deine Vokabeln direkt aus Notion oder nutze die Demo-Daten.</p>
+
+                <div class="button-group" style="margin-bottom: 20px;">
+                    <button class="btn btn-primary" id="notion-btn">🔄 Von Notion laden</button>
+                </div>
+
+                <p class="divider">— oder —</p>
+
+                <textarea id="json-input" placeholder='[
+  {"Französisch": "bonjour", "Deutsch": "Guten Tag"},
+  {"Französisch": "merci", "Deutsch": "Danke"}
+]'></textarea>
+
+                <div class="button-group">
+                    <button class="btn btn-secondary" id="demo-btn">Demo laden</button>
+                    <button class="btn btn-secondary" id="load-btn">JSON laden</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Flashcard Screen -->
+        <div class="screen hidden" id="flashcard-screen">
+            <div class="card-container">
+                <div class="flashcard" id="flashcard">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <span class="card-label">Französisch</span>
+                            <span class="card-text" id="front-text">bonjour</span>
+                            <span class="card-hint">Klicken zum Umdrehen</span>
+                        </div>
+                        <div class="card-back">
+                            <span class="card-label">Deutsch</span>
+                            <span class="card-text" id="back-text">Guten Tag</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="controls">
+                <button class="btn btn-wrong" id="wrong-btn">
+                    <span class="btn-icon">✗</span>
+                    <span>Nochmal</span>
+                </button>
+                <button class="btn btn-skip" id="skip-btn">
+                    <span class="btn-icon">→</span>
+                    <span>Überspringen</span>
+                </button>
+                <button class="btn btn-correct" id="correct-btn">
+                    <span class="btn-icon">✓</span>
+                    <span>Gewusst</span>
+                </button>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+        </div>
+
+        <!-- Complete Screen -->
+        <div class="screen hidden" id="complete-screen">
+            <div class="complete-card">
+                <div class="complete-icon">🎉</div>
+                <h2>Session beendet!</h2>
+                <div class="complete-stats">
+                    <div class="complete-stat">
+                        <span class="complete-stat-value" id="correct-count">0</span>
+                        <span class="complete-stat-label">Richtig</span>
+                    </div>
+                    <div class="complete-stat">
+                        <span class="complete-stat-value" id="wrong-count">0</span>
+                        <span class="complete-stat-label">Zu üben</span>
+                    </div>
+                    <div class="complete-stat">
+                        <span class="complete-stat-value" id="accuracy">0%</span>
+                        <span class="complete-stat-label">Genauigkeit</span>
+                    </div>
+                </div>
+                <button class="btn btn-primary" id="restart-btn">Nochmal üben</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
